@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Lineup · PhD Speakers · Andrea S. Bryant</title>
+  <meta name="description" content="Book PhD scientists who can hold a room: keynotes, public lectures, outreach, workshops and science-and-song performances.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Syne:wght@400;600;700;800&family=Space+Mono:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --void: #08040f; --ink: #0e0818; --panel: #140c22; --cream: #f5ede8;
+      --purple: #9b7fc2; --purple-pale: #c4aee0; --purple-deep: #4a2d7a;
+      --gold: #c8843a; --gold-pale: #e8b87a; --rose: #c4607a; --rose-pale: #e09aaa;
+      --text: #d4c4d8; --muted: #9a88a8; --line: rgba(155,127,194,0.25);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--void); color: var(--text); font-family: 'Cormorant Garamond', Georgia, serif; font-size: 19px; line-height: 1.65; overflow-x: hidden; }
+    a { color: inherit; }
+    .mono { font-family: 'Space Mono', monospace; letter-spacing: 0.12em; text-transform: uppercase; }
+
+    #starCanvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    .glow { position: fixed; top: -20vh; right: -20vw; width: 80vw; height: 80vw; max-width: 900px; max-height: 900px; border-radius: 50%; z-index: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 40% 45%, rgba(155,127,194,0.16) 0%, rgba(196,96,122,0.09) 35%, rgba(200,132,58,0.05) 60%, transparent 75%); }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 1.2rem 2.5rem; display: flex; justify-content: space-between; align-items: center;
+      background: linear-gradient(to bottom, rgba(8,4,15,0.97) 60%, transparent); backdrop-filter: blur(4px); }
+    .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.9rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--purple-pale); text-decoration: none; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-family: 'Space Mono', monospace; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color .3s; }
+    .nav-links a:hover, .nav-links a[aria-current] { color: var(--purple-pale); }
+
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 2; }
+    section { position: relative; padding: 6rem 0; }
+
+    /* HERO */
+    .hero { padding: 11rem 0 4rem; }
+    .eyebrow { font-size: 0.7rem; color: var(--rose-pale); margin-bottom: 1.4rem; }
+    h1 { font-weight: 300; font-size: clamp(3rem, 7vw, 6.2rem); line-height: 0.98; color: var(--cream); }
+    h1 em, h2 em { font-style: italic; color: var(--purple-pale); }
+    .hero p.lede { max-width: 640px; margin-top: 1.6rem; font-size: 1.3rem; color: var(--text); }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2.2rem; }
+    .btn { display: inline-block; padding: 0.9rem 1.8rem; font-family: 'Space Mono', monospace; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; border-radius: 2px; border: 1px solid var(--purple); cursor: pointer; transition: all .3s; background: none; color: var(--purple-pale); }
+    .btn-primary { background: var(--purple); color: var(--void); }
+    .btn-primary:hover { background: var(--purple-pale); }
+    .btn:hover { border-color: var(--purple-pale); color: var(--cream); }
+    .btn-primary:hover { color: var(--void); }
+    .formats { display: flex; flex-wrap: wrap; gap: 0.6rem 2rem; margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+    .formats span { font-size: 0.62rem; color: var(--muted); }
+    .formats span b { color: var(--gold-pale); font-weight: 400; margin-right: 0.5em; }
+
+    h2 { font-weight: 300; font-size: clamp(2.2rem, 4vw, 3.4rem); color: var(--cream); line-height: 1.05; }
+    .section-label { font-size: 0.65rem; color: var(--gold-pale); margin-bottom: 1rem; }
+    .divider { width: 60px; height: 1px; background: var(--purple); margin: 1.6rem 0 2rem; }
+
+    /* FILTERS */
+    .filters { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2.5rem; }
+    .chip { font-family: 'Space Mono', monospace; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.55rem 1rem; border: 1px solid var(--line); border-radius: 100px; background: none; color: var(--muted); cursor: pointer; transition: all .25s; }
+    .chip:hover { color: var(--cream); border-color: var(--purple); }
+    .chip[aria-pressed="true"] { background: var(--purple-deep); border-color: var(--purple); color: var(--cream); }
+
+    /* SPEAKER: FEATURED */
+    .speaker { display: grid; grid-template-columns: 300px 1fr; gap: 3rem; padding: 2.5rem; border: 1px solid var(--line); background: linear-gradient(135deg, rgba(74,45,122,0.22), rgba(20,12,34,0.6)); border-radius: 4px; margin-bottom: 2rem; }
+    .speaker.hidden { display: none; }
+    .portrait { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 2px solid var(--purple); box-shadow: 0 0 0 8px rgba(155,127,194,0.12), 0 0 60px rgba(196,96,122,0.25); }
+    .badge { display: inline-block; font-size: 0.56rem; color: var(--void); background: var(--gold-pale); padding: 0.3rem 0.7rem; margin-bottom: 0.9rem; }
+    .speaker h3 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 2.3rem; color: var(--cream); line-height: 1.1; }
+    .speaker .role { font-size: 0.62rem; color: var(--purple-pale); margin: 0.6rem 0 1.2rem; }
+    .speaker .bio { font-size: 1.1rem; max-width: 640px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.3rem 0; }
+    .tag { font-family: 'Space Mono', monospace; font-size: 0.58rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rose-pale); border: 1px solid rgba(196,96,122,0.4); padding: 0.3rem 0.7rem; border-radius: 100px; }
+    .topics { list-style: none; margin: 0.4rem 0 1.4rem; display: grid; gap: 0.35rem; }
+    .topics li { font-size: 1.05rem; color: var(--cream); padding-left: 1.2rem; position: relative; }
+    .topics li::before { content: "〜"; position: absolute; left: 0; color: var(--purple); font-size: 0.8rem; top: 0.25rem; }
+    .reel-label { font-size: 0.6rem; color: var(--muted); margin: 1.4rem 0 0.8rem; }
+    .reel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+    .clip { background: none; border: 1px solid var(--line); padding: 0; cursor: pointer; text-align: left; color: inherit; font: inherit; border-radius: 2px; overflow: hidden; transition: border-color .25s, transform .25s; }
+    .clip:hover, .clip:focus-visible { border-color: var(--purple-pale); transform: translateY(-2px); outline: none; }
+    .clip .thumb { position: relative; aspect-ratio: 16/9; background: #000; }
+    .clip img { width: 100%; height: 100%; object-fit: cover; opacity: 0.75; display: block; }
+    .clip .play { position: absolute; inset: 0; display: grid; place-items: center; }
+    .clip .play span { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(8,4,15,0.7); border: 1px solid var(--purple-pale); color: var(--cream); font-size: 0.8rem; }
+    .clip .cap { padding: 0.7rem 0.8rem 0.9rem; }
+    .clip .cap b { display: block; font-weight: 500; color: var(--cream); font-size: 1rem; line-height: 1.25; }
+    .clip .cap small { font-family: 'Space Mono', monospace; font-size: 0.55rem; letter-spacing: 0.06em; color: var(--muted); text-transform: uppercase; }
+    .speaker-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.6rem; }
+
+    /* OPEN SEATS */
+    .seats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem; }
+    .seat { border: 1px dashed rgba(155,127,194,0.45); border-radius: 4px; padding: 1.6rem; min-height: 260px; display: flex; flex-direction: column; gap: 0.8rem; }
+    .seat .ring { width: 64px; height: 64px; border-radius: 50%; border: 1px dashed var(--purple); display: grid; place-items: center; color: var(--purple-pale); font-family: 'Syne', sans-serif; font-weight: 700; }
+    .seat h4 { font-weight: 400; font-size: 1.35rem; color: var(--cream); line-height: 1.2; }
+    .seat p { font-size: 1rem; color: var(--muted); }
+    .seat a { margin-top: auto; font-family: 'Space Mono', monospace; font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-pale); text-decoration: none; }
+    .seat a:hover { color: var(--cream); }
+
+    /* HOW IT WORKS */
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; counter-reset: step; }
+    .step { border-top: 1px solid var(--line); padding-top: 1.4rem; }
+    .step .n { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2.4rem; color: var(--gold-pale); line-height: 1; }
+    .step h4 { font-weight: 400; font-size: 1.5rem; color: var(--cream); margin: 0.8rem 0 0.4rem; }
+    .step p { font-size: 1.05rem; }
+
+    /* BOOKING FORM */
+    .book { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 4rem; align-items: start; }
+    form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.2rem; }
+    label { display: grid; gap: 0.4rem; font-family: 'Space Mono', monospace; font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    label.full { grid-column: 1 / -1; }
+    input, select, textarea { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--cream); background: rgba(20,12,34,0.8); border: 1px solid var(--line); border-radius: 2px; padding: 0.7rem 0.8rem; width: 100%; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--purple-pale); }
+    textarea { min-height: 110px; resize: vertical; }
+    form .btn { grid-column: 1 / -1; justify-self: start; }
+    .note { font-size: 0.95rem; color: var(--muted); margin-top: 1rem; }
+
+    footer { position: relative; z-index: 2; padding: 3rem 0; border-top: 1px solid var(--line); text-align: center; }
+    footer p { font-family: 'Space Mono', monospace; font-size: 0.62rem; color: var(--muted); letter-spacing: 0.1em; }
+
+    /* MODAL */
+    #videoModal { display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(8,4,15,0.92); backdrop-filter: blur(8px); align-items: center; justify-content: center; }
+    #videoModal.open { display: flex; }
+    #videoModal .frame { position: relative; width: min(900px, 90vw); aspect-ratio: 16/9; }
+    #videoModal iframe { width: 100%; height: 100%; border: 0; display: block; }
+    #videoModal button { position: absolute; top: -2.5rem; right: 0; background: none; border: none; color: var(--purple-pale); font-family: 'Space Mono', monospace; font-size: 0.7rem; letter-spacing: 0.12em; cursor: pointer; text-transform: uppercase; }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s, transform .8s; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .speaker { grid-template-columns: 1fr; padding: 1.6rem; gap: 1.6rem; }
+      .portrait { max-width: 260px; }
+      .reel { grid-template-columns: 1fr 1fr; }
+      .seats { grid-template-columns: 1fr 1fr; }
+      .steps, .book, form { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) { .reel, .seats { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="glow"></div>
+  <canvas id="starCanvas" aria-hidden="true"></canvas>
+
+  <nav>
+    <a class="nav-logo" href="index.html">Andrea S. Bryant</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="#lineup" aria-current="page">The Lineup</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#join">Join</a></li>
+      <li><a href="#book">Book a speaker</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+      <p class="eyebrow mono">PhD speakers · science that sings</p>
+      <h1>Scientists who<br>can <em>hold a room</em></h1>
+      <p class="lede">A lineup of PhD researchers who turn deep science into talks, workshops and performances that audiences remember. Watch each speaker in action, then book them for your commencement, conference, classroom, congregation or festival.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#lineup">Watch the lineup</a>
+        <a class="btn" href="#book">Book a speaker</a>
+      </div>
+      <div class="formats">
+        <span class="mono"><b>01</b>Keynotes</span>
+        <span class="mono"><b>02</b>Public lectures</span>
+        <span class="mono"><b>03</b>Outreach &amp; schools</span>
+        <span class="mono"><b>04</b>Workshops</span>
+        <span class="mono"><b>05</b>Science + song</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- LINEUP -->
+  <section id="lineup">
+    <div class="container">
+      <p class="section-label mono reveal">The Lineup</p>
+      <h2 class="reveal">Watch them <em>speak</em></h2>
+      <div class="divider reveal"></div>
+      <div class="filters reveal" role="group" aria-label="Filter speakers by format" id="filters"></div>
+      <div id="roster"></div>
+    </div>
+  </section>
+
+  <!-- OPEN SEATS -->
+  <section id="join">
+    <div class="container">
+      <p class="section-label mono reveal">Founding roster</p>
+      <h2 class="reveal">Four seats are <em>open</em></h2>
+      <div class="divider reveal"></div>
+      <p class="reveal" style="max-width:680px;margin-bottom:2.5rem;font-size:1.15rem">Are you a PhD or PhD candidate who loves an audience? Send a link to one talk, lecture or outreach event. Founding speakers get coaching on their story and signature talk, a page in the lineup, and bookings, and keep most of every fee.</p>
+      <div class="seats" id="seats"></div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="container">
+      <p class="section-label mono reveal">How it works</p>
+      <h2 class="reveal">Like a label, <em>for scientists</em></h2>
+      <div class="divider reveal"></div>
+      <div class="steps">
+        <div class="step reveal"><div class="n">01</div><h4>Develop</h4><p>Each speaker works on their story, a signature talk, a speaker page and a short reel.</p></div>
+        <div class="step reveal"><div class="n">02</div><h4>Showcase</h4><p>Their talks live here, so you can see exactly how they speak before you book.</p></div>
+        <div class="step reveal"><div class="n">03</div><h4>Book</h4><p>We handle the inquiry, fee and logistics. Speakers keep most of every fee, and our commission is always shown up front.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOK -->
+  <section id="book">
+    <div class="container book">
+      <div class="reveal">
+        <p class="section-label mono">Book a speaker</p>
+        <h2>Tell us about<br>your <em>event</em></h2>
+        <div class="divider"></div>
+        <p style="font-size:1.15rem">Commencements, conferences, classrooms, churches, museums, festivals, weddings and memorials. Share a few details and you'll hear back within a few days.</p>
+      </div>
+      <form id="bookForm" class="reveal" novalidate>
+        <label>Your name<input name="name" required autocomplete="name"></label>
+        <label>Organization<input name="org" autocomplete="organization"></label>
+        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+        <label>Speaker<select name="speaker" id="speakerSelect"></select></label>
+        <label>Event date<input name="date" type="date"></label>
+        <label>Format<select name="format">
+          <option>Keynote</option><option>Public lecture</option><option>Outreach or school visit</option><option>Workshop</option><option>Science + song performance</option><option>Singing (wedding, memorial, event)</option><option>Not sure yet</option>
+        </select></label>
+        <label>Location<input name="location" placeholder="City, or virtual"></label>
+        <label>Budget range<select name="budget">
+          <option>Not sure yet</option><option>Under $1,000</option><option>$1,000 to $2,500</option><option>$2,500 to $5,000</option><option>$5,000 or more</option>
+        </select></label>
+        <label class="full">About your event<textarea name="details" placeholder="Audience, size, theme, anything else"></textarea></label>
+        <button class="btn btn-primary" type="submit">Send inquiry</button>
+      </form>
+    </div>
+  </section>
+
+  <footer><p>© 2026 Andrea S. Bryant, Ph.D. · andreabryant.space · Providence, RI</p></footer>
+
+  <div id="videoModal" role="dialog" aria-modal="true" aria-label="Video">
+    <div class="frame">
+      <button type="button" id="closeVideo">✕ Close</button>
+      <iframe id="videoFrame" title="Speaker video" allow="autoplay; fullscreen" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <script>
+    /* ================================================================
+       SETTINGS: change these two lines when your new email is ready.
+       ================================================================ */
+    const CONTACT_EMAIL = "andrea@andreabryant.space";
+    const OPEN_SEATS = 4;
+
+    /* ================================================================
+       THE LINEUP: to add a speaker, copy one { ... } block, paste it
+       below the last one and change the details. For each video, use
+       the code after "v=" in its YouTube link.
+       ================================================================ */
+    const SPEAKERS = [
+      {
+        name: "Dr. Andrea S. Bryant",
+        badge: "Founder",
+        photo: "andrea-bryant.jpg",
+        role: "Planetary seismologist · Science communicator · Singer",
+        bio: "Andrea listens to moons. A physicist who models how seismic waves travel through Titan and other icy worlds, she brings planetary science to commencements, churches, conferences and community parks, and turns her research into music and art.",
+        formats: ["Keynotes", "Public lectures", "Outreach", "Workshops", "Science + song"],
+        topics: [
+          "Listening to moons: seismology on Titan and the NASA Dragonfly mission",
+          "Ocean worlds and the search for habitable places beyond Earth",
+          "Science, art and sound: the Cosmic Seismic Chime",
+          "Telling your science story, for researchers and students"
+        ],
+        videos: [
+          { id: "B66dUmq8eO8", title: "Long Period Seismology on Titan", where: "NASA Astrobiology · AbGradCon 2023" },
+          { id: "8HH4xEb7X38", title: "Innovate Seminar Series", where: "National Society of Black Physicists · 2024" },
+          { id: "Mag4JZf-7S8", title: "Space + Art: Cosmic Seismic Chime", where: "UChicago Arts · 2022–23" }
+        ]
+      }
+    ];
+
+    const FORMATS = ["All", "Keynotes", "Public lectures", "Outreach", "Workshops", "Science + song"];
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const initials = n => n.replace(/^Dr\.\s*/, "").split(/\s+/).map(w => w[0]).join("").slice(0, 2);
+
+    function speakerCard(s) {
+      const photo = s.photo
+        ? `<img class="portrait" src="${esc(s.photo)}" alt="${esc(s.name)}">`
+        : `<div class="portrait" style="display:grid;place-items:center;font-family:Syne,sans-serif;font-size:3rem;color:var(--purple-pale)">${esc(initials(s.name))}</div>`;
+      const vids = s.videos.map(v => `
+        <button class="clip" type="button" data-video="${esc(v.id)}" aria-label="Play ${esc(v.title)}">
+          <div class="thumb"><img src="https://img.youtube.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy"><div class="play"><span>▶</span></div></div>
+          <div class="cap"><b>${esc(v.title)}</b><small>${esc(v.where)}</small></div>
+        </button>`).join("");
+      return `
+      <article class="speaker reveal" data-formats="${esc(s.formats.join("|"))}">
+        <div>${photo}</div>
+        <div>
+          ${s.badge ? `<span class="badge mono">${esc(s.badge)}</span>` : ""}
+          <h3>${esc(s.name)}</h3>
+          <p class="role mono">${esc(s.role)}</p>
+          <p class="bio">${esc(s.bio)}</p>
+          <div class="tags">${s.formats.map(f => `<span class="tag">${esc(f)}</span>`).join("")}</div>
+          <ul class="topics">${s.topics.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+          <p class="reel-label mono">Watch ${esc(s.name.replace(/^Dr\.\s*/, "").split(" ")[0])} in action</p>
+          <div class="reel">${vids}</div>
+          <div class="speaker-actions">
+            <a class="btn btn-primary" href="#book" data-book="${esc(s.name)}">Book ${esc(s.name.replace(/^Dr\.\s*/, "").split(" ")[0])}</a>
+          </div>
+        </div>
+      </article>`;
+    }
+
+    document.getElementById("roster").innerHTML = SPEAKERS.map(speakerCard).join("");
+
+    const seatText = [
+      ["Planetary & space science", "Moons, stars, missions and the search for life."],
+      ["Life & health sciences", "Bodies, brains, ecosystems and medicine."],
+      ["Climate & Earth", "Oceans, weather, energy and the ground beneath us."],
+      ["Your field here", "Math, engineering, social science, the humanities and more."]
+    ];
+    document.getElementById("seats").innerHTML = seatText.slice(0, OPEN_SEATS).map((t, i) => `
+      <div class="seat reveal">
+        <div class="ring">0${i + 2}</div>
+        <h4>${t[0]}</h4>
+        <p>${t[1]}</p>
+        <a href="mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Lineup application: " + t[0])}&body=${encodeURIComponent("Name:\nPhD field and institution:\nLink to one talk, lecture or outreach event:\nWhat you love to speak about:\n")}">Apply for this seat →</a>
+      </div>`).join("");
+
+    const filters = document.getElementById("filters");
+    filters.innerHTML = FORMATS.map((f, i) => `<button class="chip" type="button" aria-pressed="${i === 0}" data-f="${f}">${f}</button>`).join("");
+    filters.addEventListener("click", e => {
+      const b = e.target.closest(".chip"); if (!b) return;
+      filters.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b));
+      const f = b.dataset.f;
+      document.querySelectorAll(".speaker").forEach(card => {
+        card.classList.toggle("hidden", f !== "All" && !card.dataset.formats.split("|").includes(f));
+      });
+    });
+
+    const sel = document.getElementById("speakerSelect");
+    sel.innerHTML = SPEAKERS.map(s => `<option>${esc(s.name)}</option>`).join("") + `<option>Help me choose</option>`;
+    document.addEventListener("click", e => {
+      const a = e.target.closest("[data-book]"); if (a) sel.value = a.dataset.book;
+    });
+
+    const modal = document.getElementById("videoModal"), frame = document.getElementById("videoFrame");
+    function closeVideo() { modal.classList.remove("open"); frame.src = ""; }
+    document.addEventListener("click", e => {
+      const c = e.target.closest("[data-video]");
+      if (c) { frame.src = "https://www.youtube-nocookie.com/embed/" + c.dataset.video + "?autoplay=1"; modal.classList.add("open"); document.getElementById("closeVideo").focus(); }
+    });
+    document.getElementById("closeVideo").addEventListener("click", closeVideo);
+    modal.addEventListener("click", e => { if (e.target === modal) closeVideo(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeVideo(); });
+
+    document.getElementById("bookForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      if (!f.get("name") || !f.get("email")) { alert("Please add your name and email."); return; }
+      const lines = ["Name", "org", "email", "speaker", "date", "format", "location", "budget", "details"]
+        .map(k => `${k[0].toUpperCase() + k.slice(1)}: ${f.get(k.toLowerCase()) || ""}`).join("\n");
+      location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Booking inquiry: " + f.get("speaker"))}&body=${encodeURIComponent(lines)}`;
+    });
+
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: 0.1 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+    /* Twinkling stars, as on the home page */
+    const canvas = document.getElementById("starCanvas"), ctx = canvas.getContext("2d");
+    let stars = [], t = 0;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function size() {
+      canvas.width = innerWidth; canvas.height = innerHeight;
+      stars = Array.from({ length: Math.floor(innerWidth * innerHeight / 4500) }, () => ({
+        x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: Math.random() * 1.5 + 0.2,
+        a: Math.random() * 0.7 + 0.1, s: Math.random() * 0.008 + 0.003, p: Math.random() * 6.28, h: [0, 260, 330, 30][Math.floor(Math.random() * 4)]
+      }));
+    }
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height); t += 0.01;
+      for (const s of stars) {
+        const a = s.a * (still ? 0.7 : 0.5 + 0.5 * Math.sin(t * s.s * 100 + s.p));
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283);
+        ctx.fillStyle = s.h ? `hsla(${s.h},60%,85%,${a})` : `rgba(255,255,255,${a})`; ctx.fill();
+      }
+      if (!still) requestAnimationFrame(draw);
+    }
+    addEventListener("resize", () => { size(); if (still) draw(); });
+    size(); draw();
+  </script>
+</body>
+</html>
